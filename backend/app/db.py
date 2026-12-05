@@ -25,11 +25,13 @@ def init_db() -> None:
     """Create extensions, tables and search indexes (idempotent)."""
     from app import models  # noqa: F401  (register models)
 
+    # Several API processes start at once: a transaction-scoped advisory lock makes
+    # schema creation run in one process at a time (others then find everything existing).
     with engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(724501)"))
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
         conn.execute(text("CREATE EXTENSION IF NOT EXISTS pg_trgm"))
-    Base.metadata.create_all(engine)
-    with engine.begin() as conn:
+        Base.metadata.create_all(conn)
         conn.execute(text(
             "CREATE INDEX IF NOT EXISTS ix_chunks_tsv ON chunks USING GIN (to_tsvector('english', text))"))
         conn.execute(text(
