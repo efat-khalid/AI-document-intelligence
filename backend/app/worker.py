@@ -3,6 +3,7 @@ import logging
 import uuid
 
 from celery import Celery, chord
+from celery.signals import worker_process_init
 
 from app.config import get_settings
 from app.pipeline.pdf import CorruptedFileError
@@ -24,6 +25,17 @@ celery_app.conf.update(
     task_routes={"docintel.ingest_pdf_range": {"queue": "ocr"}},
     task_default_queue="default",
 )
+
+
+@worker_process_init.connect
+def _warm_up(**_):
+    """Load the embedding model once per worker process at start-up, so the first
+    documents are not slowed down (and their processing time not inflated) by model loading."""
+    try:
+        from app.search.embeddings import embed_texts
+        embed_texts(["warm-up"])
+    except Exception:  # noqa: BLE001
+        log.warning("embedding warm-up failed", exc_info=True)
 
 
 @celery_app.task(name="docintel.process_document", bind=True, max_retries=0)
