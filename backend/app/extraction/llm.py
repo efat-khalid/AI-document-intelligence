@@ -13,7 +13,7 @@ from app.config import get_settings
 DEFAULT_MODELS = {
     "anthropic": "claude-haiku-5-5",
     "openai": "gpt-4o-mini",
-    "gemini": "gemini-2.0-flash",
+    "gemini": "gemini-2.5-flash",
     "ollama": "qwen2.5:7b",
 }
 
@@ -50,13 +50,24 @@ class LLMClient:
     def name(self) -> str:
         return f"llm:{self.provider}:{self.model}"
 
-    def complete_json(self, system: str, user: str, retries: int = 2) -> dict:
+    def complete_json(self, system: str, user: str, retries: int = 4) -> dict:
         last: Exception | None = None
         for attempt in range(retries + 1):
             try:
                 raw = getattr(self, f"_call_{self.provider}")(system, user)
                 self.usage["calls"] += 1
                 return _parse_json(raw)
+            except httpx.HTTPStatusError as exc:
+                last = exc
+                if exc.response.status_code == 429 or exc.response.status_code >= 500:
+                    # rate limited / overloaded (common on free tiers): honour Retry-After, else back off
+                    try:
+                        wait = float(exc.response.headers.get("retry-after", ""))
+                    except ValueError:
+                        wait = 10.0 * (attempt + 1)
+                    time.sleep(min(max(wait, 2.0), 60.0))
+                else:
+                    break   # 400/401/403: retrying will not help
             except (httpx.HTTPError, LLMError, KeyError, IndexError) as exc:
                 last = exc
                 time.sleep(1.5 * (attempt + 1))
@@ -82,7 +93,7 @@ class LLMClient:
     def _call_openai(self, system: str, user: str) -> str:
         if not self.settings.openai_api_key:
             raise LLMError("OPENAI_API_KEY is not set")
-        r = httpx.post("https://api.openai.com/v1/chat/completions", timeout=self.settings.llm_timeout_s,
+        r = httpx.post(f"{self.settings.openai_base_url.rstrip('/')}/chat/completions", timeout=self.settings.llm_timeout_s,
                        headers={"Authorization": f"Bearer {self.settings.openai_api_key}"},
                        json={"model": self.model, "temperature": 0, "response_format": {"type": "json_object"},
                              "messages": [{"role": "system", "content": system},

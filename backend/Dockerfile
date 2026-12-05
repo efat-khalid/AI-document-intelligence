@@ -13,7 +13,9 @@ RUN pip install -r requirements.txt
 RUN python -c "from fastembed import TextEmbedding; TextEmbedding('BAAI/bge-small-en-v1.5')" || echo "embedding model not downloaded"
 
 COPY app ./app
-RUN useradd --create-home --uid 1000 appuser && mkdir -p /data/storage /models && chown -R appuser /data /models
+COPY eval ./eval
+RUN useradd --create-home --uid 1000 appuser && mkdir -p /data/storage /models /app/eval/results \
+    && chown -R appuser /data /models /app/eval
 USER appuser
 
 EXPOSE 8000

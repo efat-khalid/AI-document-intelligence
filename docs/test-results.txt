@@ -2,7 +2,7 @@
 platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
 rootdir: /home/claude/proj/backend
 plugins: anyio-4.15.1, platformdirs-4.13.5, Faker-40.69.0
-collecting ... collected 69 items
+collecting ... collected 71 items
 
 tests/test_api.py::test_auth_required PASSED
 tests/test_api.py::test_health PASSED
@@ -31,6 +31,8 @@ tests/test_unit_extraction_validation.py::test_line_item_math_and_sum PASSED
 tests/test_unit_extraction_validation.py::test_numeric_sanity PASSED
 tests/test_unit_extraction_validation.py::test_future_date_and_currency PASSED
 tests/test_unit_extraction_validation.py::test_low_confidence_flags_review PASSED
+tests/test_unit_extraction_validation.py::test_llm_client_retries_rate_limit_then_succeeds PASSED
+tests/test_unit_extraction_validation.py::test_llm_client_does_not_retry_auth_errors PASSED
 tests/test_unit_parsing.py::TestDetect::test_pdf PASSED
 tests/test_unit_parsing.py::TestDetect::test_png PASSED
 tests/test_unit_parsing.py::TestDetect::test_extension_content_mismatch_rejected PASSED
@@ -75,4 +77,4 @@ tests/test_unit_parsing.py::TestSpreadsheet::test_corrupted_xlsx PASSED
 tests/test_unit_parsing.py::test_segment_multi_invoice PASSED
 
 --------- generated xml file: /home/claude/proj/docs/test-results.xml ----------
-============================= 69 passed in 12.29s ==============================
+============================= 71 passed in 11.81s ==============================

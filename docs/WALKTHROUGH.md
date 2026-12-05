@@ -20,6 +20,6 @@ and open http://localhost:3000.
    Upload `duplicate_of_digital_000.pdf`: **DUPLICATE_INVOICE** on both copies.
 9. **Search (1 min).** Hybrid search "toner cartridge"; semantic search "travel booking"; filters (supplier, amount range, needs review).
 10. **API (30 s).** http://localhost:8000/docs: try `GET /api/jobs/stats`.
-11. **Tests & metrics (1 min).** Show `docs/test-results.txt` (69 passing) and `docs/EVALUATION.md` (1,006-page PDF in
+11. **Tests & metrics (1 min).** Show `docs/test-results.txt` (71 passing) and `docs/EVALUATION.md` (1,006-page PDF in
     13.3 s, accuracy table, hallucination 0%).
 12. **Wrap-up (30 s).** Design choices (evidence-verified LLM output, deterministic validation, pgvector) and next steps.

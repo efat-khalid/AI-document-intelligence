@@ -115,7 +115,7 @@ Lowering `OCR_DPI` to 200 roughly halves OCR time at some accuracy cost.
 
 ## 5. Test suite
 
-`pytest`: **69 tests, all passing** (`docs/test-results.txt`, JUnit XML in `docs/test-results.xml`), covering
+`pytest`: **71 tests, all passing** (`docs/test-results.txt`, JUnit XML in `docs/test-results.xml`), covering
 file-type detection, normalisation, digital/scanned/multi-page/corrupted/password-protected PDFs, OCR (PNG and
 multi-frame TIFF), spreadsheet parsing (multi-sheet XLSX, CSV with `;` and cp1252, XLS with a title row, corrupted
 XLSX), segmentation, rule-based and LLM extraction (fake LLM with hallucinations, null handling, provider failure →

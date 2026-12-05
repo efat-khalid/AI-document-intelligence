@@ -149,3 +149,44 @@ def test_future_date_and_currency():
 def test_low_confidence_flags_review():
     issues = validate_invoice(_inv(), field_meta={"total": {"confidence": 0.3}}, today=date(2025, 6, 1))
     assert "LOW_CONFIDENCE" in codes(issues) and needs_review(issues)
+
+
+def test_llm_client_retries_rate_limit_then_succeeds(monkeypatch):
+    import httpx
+
+    from app.extraction import llm as llm_mod
+
+    calls = {"n": 0}
+
+    def fake_call(self, system, user):
+        calls["n"] += 1
+        if calls["n"] < 3:
+            req = httpx.Request("POST", "https://x/chat/completions")
+            raise httpx.HTTPStatusError("429", request=req,
+                                        response=httpx.Response(429, headers={"retry-after": "1"}, request=req))
+        return '{"fields": {}}'
+
+    monkeypatch.setattr(llm_mod.LLMClient, "_call_openai", fake_call)
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    client = llm_mod.LLMClient(provider="openai")
+    assert client.complete_json("s", "u") == {"fields": {}} and calls["n"] == 3
+
+
+def test_llm_client_does_not_retry_auth_errors(monkeypatch):
+    import httpx
+    import pytest
+
+    from app.extraction import llm as llm_mod
+
+    calls = {"n": 0}
+
+    def fake_call(self, system, user):
+        calls["n"] += 1
+        req = httpx.Request("POST", "https://x")
+        raise httpx.HTTPStatusError("401", request=req, response=httpx.Response(401, request=req))
+
+    monkeypatch.setattr(llm_mod.LLMClient, "_call_openai", fake_call)
+    monkeypatch.setattr(llm_mod.time, "sleep", lambda s: None)
+    with pytest.raises(llm_mod.LLMError):
+        llm_mod.LLMClient(provider="openai").complete_json("s", "u")
+    assert calls["n"] == 1

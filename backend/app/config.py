@@ -32,6 +32,7 @@ class Settings(BaseSettings):
     llm_model: str = ""                   # empty -> provider default
     anthropic_api_key: str = ""
     openai_api_key: str = ""
+    openai_base_url: str = "https://api.openai.com/v1"   # any OpenAI-compatible API (Groq, OpenRouter...)
     gemini_api_key: str = ""
     ollama_url: str = "http://localhost:11434"
     llm_timeout_s: int = 120

@@ -34,7 +34,7 @@ flowchart LR
 | **4. REST API** | Upload (multi-file), status/progress/history, results, raw page text, original file, search, manual corrections (re-validates and keeps an audit trail), approve, reprocess one or all failed jobs, cross-verify two documents, stats. OpenAPI docs at `/docs`. |
 | **5. Database & search** | Normalised schema with processing history and correction audit. Postgres full-text + trigram keyword search, pgvector semantic search, hybrid ranking (reciprocal rank fusion), filters (supplier, customer, dates, amount range, currency, review status, file type). |
 | **6. Frontend** | Drag-and-drop multi-upload, live progress, side-by-side document preview and editable extracted fields with confidence and evidence, validation panel, line-item editor, review queue, search page. |
-| **7. Tests & evaluation** | 69 automated tests; synthetic labelled dataset (88 files / 123 invoices); evaluation and large-document benchmark scripts with measured results. |
+| **7. Tests & evaluation** | 71 automated tests; synthetic labelled dataset (88 files / 123 invoices); evaluation and large-document benchmark scripts with measured results. |
 
 ## Quick start (Docker, recommended)
 
@@ -63,7 +63,8 @@ The first build downloads the OCR engine and the local embedding model, which ta
 |---|---|---|
 | `anthropic` | `ANTHROPIC_API_KEY` | default model `claude-haiku-5-5` (override with `LLM_MODEL`) |
 | `openai` | `OPENAI_API_KEY` | default `gpt-4o-mini` |
-| `gemini` | `GEMINI_API_KEY` | default `gemini-2.0-flash` |
+| `gemini` | `GEMINI_API_KEY` (free tier at aistudio.google.com) | default `gemini-2.5-flash` (override with `LLM_MODEL`) |
+| `openai` + `OPENAI_BASE_URL=https://api.groq.com/openai/v1` | Groq key (free tier) | any OpenAI-compatible API (Groq, OpenRouter...); set `LLM_MODEL`, e.g. `llama-3.3-70b-versatile` |
 | `ollama` | Ollama running locally (`ollama pull qwen2.5:7b`) | free; data never leaves your machine |
 | `heuristic` | nothing | rule-based extractor; also used automatically if the LLM fails |
 
@@ -90,6 +91,14 @@ pytest -q
 python eval/generate_dataset.py --out eval/dataset          # 88 files, 123 labelled invoices
 CELERY_EAGER=true python eval/evaluate.py --reset            # writes eval/results/report_<provider>.json
 python eval/benchmark.py --api http://localhost:8000         # 1,000-page and scanned PDFs vs running stack
+```
+
+Run the evaluation **inside Docker** (uses the LLM configured in `.env`, separate database so your data is untouched):
+
+```bash
+docker compose exec db createdb -U docintel docintel_eval
+docker compose exec -e DATABASE_URL=postgresql+psycopg2://docintel:docintel@db:5432/docintel_eval -e STORAGE_DIR=/tmp/eval -e CELERY_EAGER=true api sh -c "python eval/generate_dataset.py --out eval/dataset && python eval/evaluate.py --reset"
+docker compose cp api:/app/eval/results ./backend/eval/
 ```
 
 Headline results (rule-based mode, see [EVALUATION.md](docs/EVALUATION.md)): 100% of valid documents processed,
