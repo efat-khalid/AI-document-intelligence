@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     embedding_provider: str = "hash"      # fastembed | hash
     embedding_model: str = "BAAI/bge-small-en-v1.5"
     embedding_dim: int = 384
+    embedding_threads: int = 1
 
     # Validation
     amount_tolerance: str = "0.02"

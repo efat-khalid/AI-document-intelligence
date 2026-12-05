@@ -44,7 +44,9 @@ def process_document(self, doc_id: str):
     try:
         batches = processing.prepare(did)
         if batches:
-            if s.celery_eager:   # inline mode: run sequentially
+            # Small PDFs (one batch) are processed in this task: fanning out would only add queue
+            # waiting time. Large PDFs fan out so all workers share the pages.
+            if s.celery_eager or len(batches) == 1:
                 for a, b in batches:
                     processing.ingest_pdf_range(did, a, b)
                 processing.finalize(did)

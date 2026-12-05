@@ -31,7 +31,8 @@ def _hash_embed(text: str, dim: int) -> list[float]:
 def _fastembed_model():
     from fastembed import TextEmbedding
 
-    return TextEmbedding(model_name=get_settings().embedding_model)
+    # one ONNX thread per worker process: N worker processes x all-cores threads would oversubscribe the CPU
+    return TextEmbedding(model_name=get_settings().embedding_model, threads=get_settings().embedding_threads)
 
 
 def embed_texts(texts: list[str], query: bool = False) -> list[list[float]]:
