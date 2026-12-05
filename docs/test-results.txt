@@ -1,0 +1,78 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+rootdir: /home/claude/proj/backend
+plugins: anyio-4.15.1, platformdirs-4.13.5, Faker-40.69.0
+collecting ... collected 69 items
+
+tests/test_api.py::test_auth_required PASSED
+tests/test_api.py::test_health PASSED
+tests/test_api.py::test_upload_process_and_results PASSED
+tests/test_api.py::test_multiple_files_and_rejections PASSED
+tests/test_api.py::test_corrupted_file_fails_and_can_be_reprocessed PASSED
+tests/test_api.py::test_validation_flags_total_mismatch PASSED
+tests/test_api.py::test_duplicate_detection PASSED
+tests/test_api.py::test_pdf_excel_cross_verification PASSED
+tests/test_api.py::test_manual_correction_revalidates PASSED
+tests/test_api.py::test_search_keyword_semantic_and_filters PASSED
+tests/test_api.py::test_stats_and_listing PASSED
+tests/test_api.py::test_multi_invoice_batch_pdf PASSED
+tests/test_api.py::test_corrupted_image_fails_cleanly[\x89PNG\r\n\x1a\n\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00-broken.png] PASSED
+tests/test_api.py::test_delete_document PASSED
+tests/test_unit_extraction_validation.py::test_heuristic_on_known_layouts PASSED
+tests/test_unit_extraction_validation.py::test_llm_extraction_and_evidence_verification PASSED
+tests/test_unit_extraction_validation.py::test_llm_null_fields_stay_null PASSED
+tests/test_unit_extraction_validation.py::test_llm_failure_falls_back_to_rules PASSED
+tests/test_unit_extraction_validation.py::test_parse_json_from_fenced_output PASSED
+tests/test_unit_extraction_validation.py::test_valid_invoice_has_no_issues PASSED
+tests/test_unit_extraction_validation.py::test_missing_required_field_is_error PASSED
+tests/test_unit_extraction_validation.py::test_total_mismatch PASSED
+tests/test_unit_extraction_validation.py::test_rounding_tolerance PASSED
+tests/test_unit_extraction_validation.py::test_line_item_math_and_sum PASSED
+tests/test_unit_extraction_validation.py::test_numeric_sanity PASSED
+tests/test_unit_extraction_validation.py::test_future_date_and_currency PASSED
+tests/test_unit_extraction_validation.py::test_low_confidence_flags_review PASSED
+tests/test_unit_parsing.py::TestDetect::test_pdf PASSED
+tests/test_unit_parsing.py::TestDetect::test_png PASSED
+tests/test_unit_parsing.py::TestDetect::test_extension_content_mismatch_rejected PASSED
+tests/test_unit_parsing.py::TestDetect::test_unsupported_extension PASSED
+tests/test_unit_parsing.py::TestDetect::test_empty_file PASSED
+tests/test_unit_parsing.py::TestDetect::test_csv_text PASSED
+tests/test_unit_parsing.py::TestDetect::test_binary_csv_rejected PASSED
+tests/test_unit_parsing.py::TestDetect::test_macro_workbook_rejected PASSED
+tests/test_unit_parsing.py::test_parse_amount[1,234.50-1234.50] PASSED
+tests/test_unit_parsing.py::test_parse_amount[1.234,50-1234.50] PASSED
+tests/test_unit_parsing.py::test_parse_amount[$ 99-99] PASSED
+tests/test_unit_parsing.py::test_parse_amount[(12.00)--12.00] PASSED
+tests/test_unit_parsing.py::test_parse_amount[BDT 64,314.75-64314.75] PASSED
+tests/test_unit_parsing.py::test_parse_amount[12,50-12.50] PASSED
+tests/test_unit_parsing.py::test_parse_amount[1500.255-1500.255] PASSED
+tests/test_unit_parsing.py::test_parse_amount[abc-None] PASSED
+tests/test_unit_parsing.py::test_parse_amount[-None] PASSED
+tests/test_unit_parsing.py::test_parse_date[17/06/2024-expected0] PASSED
+tests/test_unit_parsing.py::test_parse_date[Aug 24, 2024-expected1] PASSED
+tests/test_unit_parsing.py::test_parse_date[2025-03-05-expected2] PASSED
+tests/test_unit_parsing.py::test_parse_date[31 August 2025-expected3] PASSED
+tests/test_unit_parsing.py::test_parse_date[5th March 2025-expected4] PASSED
+tests/test_unit_parsing.py::test_parse_date[not a date-None] PASSED
+tests/test_unit_parsing.py::test_parse_date[31/02/2024-None] PASSED
+tests/test_unit_parsing.py::test_currency[$-USD] PASSED
+tests/test_unit_parsing.py::test_currency[eur-EUR] PASSED
+tests/test_unit_parsing.py::test_currency[Tk-BDT] PASSED
+tests/test_unit_parsing.py::test_currency[\u20ac 5-EUR] PASSED
+tests/test_unit_parsing.py::test_currency[XYZ-None] PASSED
+tests/test_unit_parsing.py::TestPdf::test_digital_text_layer PASSED
+tests/test_unit_parsing.py::TestPdf::test_scanned_pdf_uses_ocr PASSED
+tests/test_unit_parsing.py::TestPdf::test_multi_page_range PASSED
+tests/test_unit_parsing.py::TestPdf::test_corrupted_pdf_raises PASSED
+tests/test_unit_parsing.py::TestPdf::test_password_protected_pdf PASSED
+tests/test_unit_parsing.py::TestOcr::test_degraded_png PASSED
+tests/test_unit_parsing.py::TestOcr::test_multiframe_tiff PASSED
+tests/test_unit_parsing.py::TestSpreadsheet::test_header_synonyms PASSED
+tests/test_unit_parsing.py::TestSpreadsheet::test_xlsx_multi_sheet_line_items PASSED
+tests/test_unit_parsing.py::TestSpreadsheet::test_csv_semicolon_and_encoding PASSED
+tests/test_unit_parsing.py::TestSpreadsheet::test_xls_with_title_row PASSED
+tests/test_unit_parsing.py::TestSpreadsheet::test_corrupted_xlsx PASSED
+tests/test_unit_parsing.py::test_segment_multi_invoice PASSED
+
+--------- generated xml file: /home/claude/proj/docs/test-results.xml ----------
+============================= 69 passed in 12.29s ==============================

@@ -1,0 +1,35 @@
+[
+  {
+    "file": "bench_digital_1000p.pdf",
+    "size_mb": 1.13,
+    "pages": 1006,
+    "status": "needs_review",
+    "upload_s": 0.04,
+    "end_to_end_s": 13.3,
+    "pages_per_s": 75.66,
+    "invoices_expected": 985,
+    "invoices_found": 985
+  },
+  {
+    "file": "bench_digital_large.pdf",
+    "size_mb": 0.45,
+    "pages": 408,
+    "status": "needs_review",
+    "upload_s": 0.16,
+    "end_to_end_s": 5.3,
+    "pages_per_s": 76.98,
+    "invoices_expected": 400,
+    "invoices_found": 400
+  },
+  {
+    "file": "bench_scanned.pdf",
+    "size_mb": 22.37,
+    "pages": 60,
+    "status": "needs_review",
+    "upload_s": 0.11,
+    "end_to_end_s": 169.6,
+    "pages_per_s": 0.35,
+    "invoices_expected": 60,
+    "invoices_found": 60
+  }
+]

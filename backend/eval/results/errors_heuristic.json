@@ -1,0 +1,632 @@
+[
+  {
+    "file": "digital_003_T4.pdf",
+    "field": "invoice_number",
+    "truth": "2026/1004",
+    "pred": null
+  },
+  {
+    "file": "digital_003_T4.pdf",
+    "field": "customer_name",
+    "truth": "Falcon Airlines",
+    "pred": null
+  },
+  {
+    "file": "digital_003_T4.pdf",
+    "field": "subtotal",
+    "truth": "58467.95",
+    "pred": null
+  },
+  {
+    "file": "digital_003_T4.pdf",
+    "field": "tax",
+    "truth": "5846.80",
+    "pred": null
+  },
+  {
+    "file": "digital_003_T4.pdf",
+    "field": "total",
+    "truth": "64314.75",
+    "pred": null
+  },
+  {
+    "file": "digital_007_T4.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2024-1008",
+    "pred": null
+  },
+  {
+    "file": "digital_007_T4.pdf",
+    "field": "customer_name",
+    "truth": "Global Textiles Ltd",
+    "pred": null
+  },
+  {
+    "file": "digital_007_T4.pdf",
+    "field": "subtotal",
+    "truth": "12943.51",
+    "pred": null
+  },
+  {
+    "file": "digital_007_T4.pdf",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "digital_007_T4.pdf",
+    "field": "total",
+    "truth": "12943.51",
+    "pred": null
+  },
+  {
+    "file": "digital_011_T4.pdf",
+    "field": "invoice_number",
+    "truth": "A01012",
+    "pred": null
+  },
+  {
+    "file": "digital_011_T4.pdf",
+    "field": "customer_name",
+    "truth": "Elm Street Pharmacy",
+    "pred": null
+  },
+  {
+    "file": "digital_011_T4.pdf",
+    "field": "subtotal",
+    "truth": "11614.42",
+    "pred": null
+  },
+  {
+    "file": "digital_011_T4.pdf",
+    "field": "tax",
+    "truth": "580.72",
+    "pred": null
+  },
+  {
+    "file": "digital_011_T4.pdf",
+    "field": "total",
+    "truth": "12195.14",
+    "pred": null
+  },
+  {
+    "file": "digital_015_T4.pdf",
+    "field": "invoice_number",
+    "truth": "BL-1016-Y",
+    "pred": null
+  },
+  {
+    "file": "digital_015_T4.pdf",
+    "field": "subtotal",
+    "truth": "47327.20",
+    "pred": null
+  },
+  {
+    "file": "digital_015_T4.pdf",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "digital_015_T4.pdf",
+    "field": "total",
+    "truth": "47327.20",
+    "pred": null
+  },
+  {
+    "file": "digital_019_T4.pdf",
+    "field": "invoice_number",
+    "truth": "2026/1020",
+    "pred": null
+  },
+  {
+    "file": "digital_019_T4.pdf",
+    "field": "customer_name",
+    "truth": "Global Textiles Ltd",
+    "pred": null
+  },
+  {
+    "file": "digital_019_T4.pdf",
+    "field": "subtotal",
+    "truth": "2013.70",
+    "pred": null
+  },
+  {
+    "file": "digital_019_T4.pdf",
+    "field": "tax",
+    "truth": "402.74",
+    "pred": null
+  },
+  {
+    "file": "digital_019_T4.pdf",
+    "field": "total",
+    "truth": "2416.44",
+    "pred": null
+  },
+  {
+    "file": "digital_023_T4.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2025-1024",
+    "pred": null
+  },
+  {
+    "file": "digital_023_T4.pdf",
+    "field": "subtotal",
+    "truth": "20833.39",
+    "pred": null
+  },
+  {
+    "file": "digital_023_T4.pdf",
+    "field": "tax",
+    "truth": "2083.34",
+    "pred": null
+  },
+  {
+    "file": "digital_023_T4.pdf",
+    "field": "total",
+    "truth": "22916.73",
+    "pred": null
+  },
+  {
+    "file": "digital_027_T4.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2026-1028",
+    "pred": null
+  },
+  {
+    "file": "digital_027_T4.pdf",
+    "field": "customer_name",
+    "truth": "Dynamo Manufacturing",
+    "pred": null
+  },
+  {
+    "file": "digital_027_T4.pdf",
+    "field": "subtotal",
+    "truth": "10216.68",
+    "pred": null
+  },
+  {
+    "file": "digital_027_T4.pdf",
+    "field": "tax",
+    "truth": "1021.67",
+    "pred": null
+  },
+  {
+    "file": "digital_027_T4.pdf",
+    "field": "total",
+    "truth": "11238.35",
+    "pred": null
+  },
+  {
+    "file": "digital_031_T4.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2026-1032",
+    "pred": null
+  },
+  {
+    "file": "digital_031_T4.pdf",
+    "field": "customer_name",
+    "truth": "Acme Retail Corp",
+    "pred": null
+  },
+  {
+    "file": "digital_031_T4.pdf",
+    "field": "subtotal",
+    "truth": "37232.43",
+    "pred": null
+  },
+  {
+    "file": "digital_031_T4.pdf",
+    "field": "tax",
+    "truth": "5584.86",
+    "pred": null
+  },
+  {
+    "file": "digital_031_T4.pdf",
+    "field": "total",
+    "truth": "42817.29",
+    "pred": null
+  },
+  {
+    "file": "digital_035_T4.pdf",
+    "field": "invoice_number",
+    "truth": "BL-1036-Q",
+    "pred": null
+  },
+  {
+    "file": "digital_035_T4.pdf",
+    "field": "customer_name",
+    "truth": "Horizon University",
+    "pred": null
+  },
+  {
+    "file": "digital_035_T4.pdf",
+    "field": "subtotal",
+    "truth": "27581.84",
+    "pred": null
+  },
+  {
+    "file": "digital_035_T4.pdf",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "digital_035_T4.pdf",
+    "field": "total",
+    "truth": "27581.84",
+    "pred": null
+  },
+  {
+    "file": "digital_039_T4.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2026-1040",
+    "pred": null
+  },
+  {
+    "file": "digital_039_T4.pdf",
+    "field": "customer_name",
+    "truth": "Acme Retail Corp",
+    "pred": null
+  },
+  {
+    "file": "digital_039_T4.pdf",
+    "field": "subtotal",
+    "truth": "1487.72",
+    "pred": null
+  },
+  {
+    "file": "digital_039_T4.pdf",
+    "field": "tax",
+    "truth": "148.77",
+    "pred": null
+  },
+  {
+    "file": "digital_039_T4.pdf",
+    "field": "total",
+    "truth": "1636.49",
+    "pred": null
+  },
+  {
+    "file": "digital_043_T4.pdf",
+    "field": "invoice_number",
+    "truth": "BL-1044-Y",
+    "pred": null
+  },
+  {
+    "file": "digital_043_T4.pdf",
+    "field": "customer_name",
+    "truth": "Acme Retail Corp",
+    "pred": null
+  },
+  {
+    "file": "digital_043_T4.pdf",
+    "field": "subtotal",
+    "truth": "10177.77",
+    "pred": null
+  },
+  {
+    "file": "digital_043_T4.pdf",
+    "field": "tax",
+    "truth": "2035.55",
+    "pred": null
+  },
+  {
+    "file": "digital_043_T4.pdf",
+    "field": "total",
+    "truth": "12213.32",
+    "pred": null
+  },
+  {
+    "file": "digital_047_T4.pdf",
+    "field": "invoice_number",
+    "truth": "2026/1048",
+    "pred": null
+  },
+  {
+    "file": "digital_047_T4.pdf",
+    "field": "customer_name",
+    "truth": "Cobalt Bank PLC",
+    "pred": null
+  },
+  {
+    "file": "digital_047_T4.pdf",
+    "field": "subtotal",
+    "truth": "179.90",
+    "pred": null
+  },
+  {
+    "file": "digital_047_T4.pdf",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "digital_047_T4.pdf",
+    "field": "total",
+    "truth": "179.90",
+    "pred": null
+  },
+  {
+    "file": "scan_003_T4_light.pdf",
+    "field": "invoice_number",
+    "truth": "INV-2026-1052",
+    "pred": null
+  },
+  {
+    "file": "scan_003_T4_light.pdf",
+    "field": "customer_name",
+    "truth": "Acme Retail Corp",
+    "pred": null
+  },
+  {
+    "file": "scan_003_T4_light.pdf",
+    "field": "subtotal",
+    "truth": "804.06",
+    "pred": null
+  },
+  {
+    "file": "scan_003_T4_light.pdf",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "scan_003_T4_light.pdf",
+    "field": "total",
+    "truth": "804.06",
+    "pred": null
+  },
+  {
+    "file": "scan_004_T1_medium.png",
+    "field": "invoice_number",
+    "truth": "A01053",
+    "pred": null
+  },
+  {
+    "file": "scan_004_T1_medium.png",
+    "field": "customer_name",
+    "truth": "Global Textiles Ltd",
+    "pred": "Global Textiles Lid"
+  },
+  {
+    "file": "scan_005_T2_heavy.png",
+    "field": "supplier_name",
+    "truth": "Northstar Freight Corp",
+    "pred": "Northstar Freight Comp"
+  },
+  {
+    "file": "scan_007_T4_medium.png",
+    "field": "invoice_number",
+    "truth": "BL-1056-Y",
+    "pred": null
+  },
+  {
+    "file": "scan_007_T4_medium.png",
+    "field": "customer_name",
+    "truth": "Elm Street Pharmacy",
+    "pred": null
+  },
+  {
+    "file": "scan_007_T4_medium.png",
+    "field": "subtotal",
+    "truth": "14237.22",
+    "pred": null
+  },
+  {
+    "file": "scan_007_T4_medium.png",
+    "field": "tax",
+    "truth": "2135.58",
+    "pred": null
+  },
+  {
+    "file": "scan_007_T4_medium.png",
+    "field": "total",
+    "truth": "16372.80",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "invoice_number",
+    "truth": "A01060",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "invoice_date",
+    "truth": "2025-09-09",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "customer_name",
+    "truth": "Cobalt Bank PLC",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "subtotal",
+    "truth": "10064.52",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "tax",
+    "truth": "0.00",
+    "pred": null
+  },
+  {
+    "file": "scan_011_T4_heavy.jpg",
+    "field": "total",
+    "truth": "10064.52",
+    "pred": null
+  },
+  {
+    "file": "scan_015_T4_light.tiff",
+    "field": "invoice_number",
+    "truth": "2025/1064",
+    "pred": null
+  },
+  {
+    "file": "scan_015_T4_light.tiff",
+    "field": "customer_name",
+    "truth": "Acme Retail Corp",
+    "pred": null
+  },
+  {
+    "file": "scan_015_T4_light.tiff",
+    "field": "subtotal",
+    "truth": "807.94",
+    "pred": null
+  },
+  {
+    "file": "scan_015_T4_light.tiff",
+    "field": "tax",
+    "truth": "161.59",
+    "pred": null
+  },
+  {
+    "file": "scan_015_T4_light.tiff",
+    "field": "total",
+    "truth": "969.53",
+    "pred": null
+  },
+  {
+    "file": "scan_016_T1_medium.pdf",
+    "field": "invoice_date",
+    "truth": "2024-06-17",
+    "pred": "2024-06-07"
+  },
+  {
+    "file": "scan_019_T4_medium.pdf",
+    "field": "invoice_number",
+    "truth": "BL-1068-Q",
+    "pred": null
+  },
+  {
+    "file": "scan_019_T4_medium.pdf",
+    "field": "customer_name",
+    "truth": "Cobalt Bank PLC",
+    "pred": null
+  },
+  {
+    "file": "scan_019_T4_medium.pdf",
+    "field": "subtotal",
+    "truth": "12868.30",
+    "pred": null
+  },
+  {
+    "file": "scan_019_T4_medium.pdf",
+    "field": "tax",
+    "truth": "965.12",
+    "pred": null
+  },
+  {
+    "file": "scan_019_T4_medium.pdf",
+    "field": "total",
+    "truth": "13833.42",
+    "pred": null
+  },
+  {
+    "file": "scan_023_T4_heavy.png",
+    "field": "invoice_number",
+    "truth": "INV-2025-1072",
+    "pred": null
+  },
+  {
+    "file": "scan_023_T4_heavy.png",
+    "field": "customer_name",
+    "truth": "Falcon Airlines",
+    "pred": null
+  },
+  {
+    "file": "scan_023_T4_heavy.png",
+    "field": "subtotal",
+    "truth": "8741.35",
+    "pred": null
+  },
+  {
+    "file": "scan_023_T4_heavy.png",
+    "field": "tax",
+    "truth": "1748.27",
+    "pred": null
+  },
+  {
+    "file": "scan_023_T4_heavy.png",
+    "field": "total",
+    "truth": "10489.62",
+    "pred": null
+  },
+  {
+    "file": "scan_026_T3_heavy.jpg",
+    "field": "invoice_number",
+    "truth": "A01075",
+    "pred": null
+  },
+  {
+    "file": "scan_026_T3_heavy.jpg",
+    "field": "subtotal",
+    "truth": "3929.05",
+    "pred": "392905.00"
+  },
+  {
+    "file": "scan_027_T4_light.jpg",
+    "field": "invoice_number",
+    "truth": "2025/1076",
+    "pred": null
+  },
+  {
+    "file": "scan_027_T4_light.jpg",
+    "field": "customer_name",
+    "truth": "Elm Street Pharmacy",
+    "pred": null
+  },
+  {
+    "file": "scan_027_T4_light.jpg",
+    "field": "subtotal",
+    "truth": "3682.93",
+    "pred": null
+  },
+  {
+    "file": "scan_027_T4_light.jpg",
+    "field": "tax",
+    "truth": "184.15",
+    "pred": null
+  },
+  {
+    "file": "scan_027_T4_light.jpg",
+    "field": "total",
+    "truth": "3867.08",
+    "pred": null
+  },
+  {
+    "file": "scan_031_T4_medium.tiff",
+    "field": "invoice_number",
+    "truth": "A01080",
+    "pred": null
+  },
+  {
+    "file": "scan_031_T4_medium.tiff",
+    "field": "customer_name",
+    "truth": "Falcon Airlines",
+    "pred": null
+  },
+  {
+    "file": "scan_031_T4_medium.tiff",
+    "field": "subtotal",
+    "truth": "18320.16",
+    "pred": null
+  },
+  {
+    "file": "scan_031_T4_medium.tiff",
+    "field": "tax",
+    "truth": "2748.02",
+    "pred": null
+  },
+  {
+    "file": "scan_031_T4_medium.tiff",
+    "field": "total",
+    "truth": "21068.18",
+    "pred": null
+  }
+]

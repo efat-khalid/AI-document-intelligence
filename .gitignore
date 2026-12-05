@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+backend/storage/
+backend/eval/dataset/
+node_modules/
+.next/
+*.log
+.DS_Store

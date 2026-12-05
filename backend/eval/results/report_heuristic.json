@@ -1,0 +1,103 @@
+{
+  "config": {
+    "llm_provider": "heuristic",
+    "llm_model": "(default)",
+    "embedding_provider": "hash",
+    "files": 88,
+    "labelled_invoices": 123
+  },
+  "documents": {
+    "valid_documents": 85,
+    "processed_ok": 85,
+    "failed": 0,
+    "success_rate_pct": 100.0,
+    "failure_rate_pct": 0.0,
+    "corrupted_inputs": 3,
+    "corrupted_detected": 3,
+    "failed_files": []
+  },
+  "extraction": {
+    "field_accuracy_pct": {
+      "invoice_number": 82.11,
+      "invoice_date": 98.37,
+      "supplier_name": 99.19,
+      "customer_name": 84.55,
+      "subtotal": 82.93,
+      "tax": 83.74,
+      "total": 83.74,
+      "currency": 100.0
+    },
+    "overall_field_accuracy_pct": 89.33,
+    "accuracy_by_document_kind_pct": {
+      "batch_pdf": 100.0,
+      "csv": 100.0,
+      "digital_pdf": 85.2,
+      "scan:jpg": 79.69,
+      "scan:pdf": 82.81,
+      "scan:png": 79.69,
+      "scan:tiff": 84.38,
+      "xls": 100.0,
+      "xlsx": 100.0
+    },
+    "accuracy_by_layout_pct": {
+      "T1": 98.21,
+      "T2": 99.38,
+      "T3": 98.75,
+      "T4": 38.12
+    },
+    "layout_note": "T4 uses wording the rule-based extractor was not written for (generalisation test)",
+    "invoice_detection_recall_pct": 100.0,
+    "spurious_invoices": 0,
+    "fully_correct_invoices_pct": 80.49,
+    "line_items": {
+      "precision_pct": 99.53,
+      "recall_pct": 98.46,
+      "truth": 648,
+      "predicted": 641,
+      "matched": 638
+    },
+    "hallucination_rate_pct": 0.0,
+    "hallucination_note": "share of fields absent from the document for which a value was returned"
+  },
+  "validation": {
+    "expected_issue_detection_recall_pct": 90.0,
+    "expected_issues": 30,
+    "clean_invoices_with_false_error_pct": 27.27,
+    "clean_invoices": 110
+  },
+  "performance": {
+    "total_wall_s": 62.6,
+    "pages_processed": 109,
+    "pages_per_s": 1.74,
+    "doc_ms_mean": 709.4,
+    "doc_ms_p50": 31,
+    "doc_ms_p95": 3100,
+    "doc_ms_mean_by_kind": {
+      "batch_pdf": 328,
+      "csv": 102,
+      "digital_pdf": 28.6,
+      "scan_jpg": 1324.1,
+      "scan_pdf": 3157.4,
+      "scan_png": 1363.6,
+      "scan_tiff": 1409.4,
+      "xls": 58,
+      "xlsx": 376
+    }
+  },
+  "api_stats": {
+    "documents": 87,
+    "by_status": {
+      "needs_review": 49,
+      "failed": 2,
+      "completed": 36
+    },
+    "invoices": 123,
+    "invoices_by_review_status": {
+      "needs_review": 60,
+      "ok": 63
+    },
+    "avg_processing_ms": 693.7,
+    "success_rate": 0.977,
+    "failure_rate": 0.023
+  }
+}
