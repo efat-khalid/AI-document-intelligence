@@ -90,6 +90,9 @@ def main():
     ap.add_argument("--reset", action="store_true", help="drop and recreate all tables first")
     ap.add_argument("--out", default="eval/results")
     ap.add_argument("--limit", type=int, default=0, help="only the first N files (quick runs)")
+    ap.add_argument("--subset", type=int, default=0,
+                    help="keep only N digital and N scanned files per layout (+ all batch/sheet/duplicate/"
+                         "corrupted files) - fewer LLM calls for free-tier API quotas")
     args = ap.parse_args()
 
     from fastapi.testclient import TestClient
@@ -107,6 +110,18 @@ def main():
     labels = json.load(open(os.path.join(args.data, "labels.json")))
     names = sorted(labels["files"], key=lambda n: (n.startswith("duplicate"), n.startswith("ledger"),
                                                    n.startswith("legacy"), n))
+    if args.subset:
+        seen = Counter()
+        kept = []
+        for n in names:
+            m = labels["files"][n]
+            if m["kind"] == "digital_pdf" and not n.startswith("duplicate") or m["kind"].startswith("scan_"):
+                key = ("scan" if m["kind"].startswith("scan_") else "digital", m.get("template"))
+                if seen[key] >= args.subset:
+                    continue
+                seen[key] += 1
+            kept.append(n)
+        names = kept
     if args.limit:
         names = names[: args.limit]
     headers = {"X-API-Key": s.api_key}
@@ -147,14 +162,19 @@ def main():
     items_truth = items_pred = items_tp = 0
     inv_total = inv_found = extra_inv = 0
     exact_invoices = 0
+    methods = Counter()
     issue_expected = issue_hit = 0
     clean_invoices = clean_flagged_error = 0
     errors_detail = []
+    doc_numbers = {t["invoice_number"] for f in per_file if f["meta"]["kind"] not in ("xlsx", "xls", "csv")
+                   for t in f["meta"]["invoices"]}
     for f in per_file:
         meta = f["meta"]
         if meta["expect_failure"]:
             continue
         preds = f.get("invoices", [])
+        for p_ in preds:
+            methods[p_.get("extraction_method", "").split(":")[0] or "?"] += 1
         pairs, extra = _pair(meta["invoices"], preds)
         extra_inv += extra
         kind = meta["kind"].replace("scan_", "scan:")
@@ -192,6 +212,8 @@ def main():
             if p is not None:
                 codes = {i["code"] for i in p.get("issues", [])}
                 for code in t.get("expected_issues", []):
+                    if code.startswith("CROSS_") and t["invoice_number"] not in doc_numbers:
+                        continue  # counterpart PDF not part of this (subset) run
                     issue_expected += 1
                     issue_hit += code in codes
                 if not t.get("expected_issues") or t["expected_issues"] == ["CROSS_VERIFIED"]:
@@ -234,6 +256,8 @@ def main():
                            "truth": items_truth, "predicted": items_pred, "matched": items_tp},
             "hallucination_rate_pct": pct(hallucinated, present_null),
             "hallucination_note": "share of fields absent from the document for which a value was returned",
+            "extraction_methods": dict(methods),
+            "llm_fallback_invoices": methods.get("heuristic-fallback", 0),
         },
         "validation": {
             "expected_issue_detection_recall_pct": pct(issue_hit, issue_expected), "expected_issues": issue_expected,
@@ -256,6 +280,9 @@ def main():
         json.dump(report, fh, indent=2, default=str)
     with open(os.path.join(args.out, f"errors_{tag}.json"), "w") as fh:
         json.dump(errors_detail, fh, indent=2, default=str)
+    if methods.get("heuristic-fallback"):
+        print(f"WARNING: {methods['heuristic-fallback']} invoice(s) used the rule-based fallback because the LLM "
+              f"call failed (quota/rate limit?). LLM metrics are not clean - rerun with a lower LLM_RPM or --subset.")
     print(json.dumps({k: report[k] for k in ("documents", "extraction", "validation", "performance")}, indent=2,
                      default=str))
 

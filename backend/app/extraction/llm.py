@@ -4,6 +4,7 @@ Supported providers: anthropic, openai, gemini, ollama. Choose with LLM_PROVIDER
 """
 import json
 import re
+import threading
 import time
 
 import httpx
@@ -20,6 +21,22 @@ DEFAULT_MODELS = {
 
 class LLMError(Exception):
     pass
+
+
+_rate_lock = threading.Lock()
+_last_call = [0.0]
+
+
+def _throttle(rpm: int) -> None:
+    """Space out calls to stay under a requests-per-minute limit (per worker process)."""
+    if rpm <= 0:
+        return
+    interval = 60.0 / rpm
+    with _rate_lock:
+        wait = _last_call[0] + interval - time.monotonic()
+        if wait > 0:
+            time.sleep(wait)
+        _last_call[0] = time.monotonic()
 
 
 def _parse_json(text: str) -> dict:
@@ -54,6 +71,7 @@ class LLMClient:
         last: Exception | None = None
         for attempt in range(retries + 1):
             try:
+                _throttle(self.settings.llm_rpm)
                 raw = getattr(self, f"_call_{self.provider}")(system, user)
                 self.usage["calls"] += 1
                 return _parse_json(raw)
@@ -64,8 +82,8 @@ class LLMClient:
                     try:
                         wait = float(exc.response.headers.get("retry-after", ""))
                     except ValueError:
-                        wait = 10.0 * (attempt + 1)
-                    time.sleep(min(max(wait, 2.0), 60.0))
+                        wait = 15.0 * (attempt + 1)
+                    time.sleep(min(max(wait, 5.0), 65.0))
                 else:
                     break   # 400/401/403: retrying will not help
             except (httpx.HTTPError, LLMError, KeyError, IndexError) as exc:

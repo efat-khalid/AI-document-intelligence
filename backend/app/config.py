@@ -38,6 +38,7 @@ class Settings(BaseSettings):
     llm_timeout_s: int = 120
     llm_max_chars: int = 24000            # text budget per extraction call
     llm_concurrency: int = 8              # parallel LLM calls per document (multi-invoice PDFs)
+    llm_rpm: int = 0                      # client-side requests-per-minute cap (free tiers); 0 = no cap
 
     # Embeddings / search
     embedding_provider: str = "hash"      # fastembed | hash

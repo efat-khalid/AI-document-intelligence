@@ -93,11 +93,11 @@ CELERY_EAGER=true python eval/evaluate.py --reset            # writes eval/resul
 python eval/benchmark.py --api http://localhost:8000         # 1,000-page and scanned PDFs vs running stack
 ```
 
-Run the evaluation **inside Docker** (uses the LLM configured in `.env`, separate database so your data is untouched):
+Run the evaluation **inside Docker** (uses the LLM configured in `.env`, separate database so your data is untouched). `--subset 2` keeps the run to ~37 LLM calls for free-tier quotas; drop it for the full dataset. Set `LLM_RPM` in `.env` below your provider's per-minute limit. The report counts any invoices that fell back to rules (`llm_fallback_invoices`), and those runs are not clean:
 
 ```bash
 docker compose exec db createdb -U docintel docintel_eval
-docker compose exec -e DATABASE_URL=postgresql+psycopg2://docintel:docintel@db:5432/docintel_eval -e STORAGE_DIR=/tmp/eval -e CELERY_EAGER=true api sh -c "python eval/generate_dataset.py --out eval/dataset && python eval/evaluate.py --reset"
+docker compose exec -e DATABASE_URL=postgresql+psycopg2://docintel:docintel@db:5432/docintel_eval -e STORAGE_DIR=/tmp/eval -e CELERY_EAGER=true api sh -c "python eval/generate_dataset.py --out eval/dataset && python eval/evaluate.py --reset --subset 2"
 docker compose cp api:/app/eval/results ./backend/eval/
 ```
 
