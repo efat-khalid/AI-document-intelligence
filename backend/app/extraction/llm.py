@@ -85,7 +85,10 @@ class LLMClient:
                         wait = 15.0 * (attempt + 1)
                     time.sleep(min(max(wait, 5.0), 65.0))
                 else:
-                    break   # 400/401/403: retrying will not help
+                    # 400/401/403/404: retrying will not help - keep the provider's explanation
+                    body = exc.response.text[:300].replace("\n", " ")
+                    last = LLMError(f"HTTP {exc.response.status_code} from {exc.request.url}: {body}")
+                    break
             except (httpx.HTTPError, LLMError, KeyError, IndexError) as exc:
                 last = exc
                 time.sleep(1.5 * (attempt + 1))
