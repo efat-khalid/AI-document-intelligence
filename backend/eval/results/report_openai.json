@@ -1,0 +1,109 @@
+{
+  "config": {
+    "llm_provider": "openai",
+    "llm_model": "openai/gpt-oss-120b",
+    "embedding_provider": "fastembed",
+    "files": 88,
+    "labelled_invoices": 123
+  },
+  "documents": {
+    "valid_documents": 85,
+    "processed_ok": 85,
+    "failed": 0,
+    "success_rate_pct": 100.0,
+    "failure_rate_pct": 0.0,
+    "corrupted_inputs": 3,
+    "corrupted_detected": 3,
+    "failed_files": []
+  },
+  "extraction": {
+    "field_accuracy_pct": {
+      "invoice_number": 97.56,
+      "invoice_date": 95.93,
+      "supplier_name": 99.19,
+      "customer_name": 99.19,
+      "subtotal": 98.37,
+      "tax": 100.0,
+      "total": 100.0,
+      "currency": 99.19
+    },
+    "overall_field_accuracy_pct": 98.68,
+    "accuracy_by_document_kind_pct": {
+      "batch_pdf": 100.0,
+      "csv": 100.0,
+      "digital_pdf": 99.23,
+      "scan:jpg": 98.44,
+      "scan:pdf": 98.44,
+      "scan:png": 90.62,
+      "scan:tiff": 96.88,
+      "xls": 100.0,
+      "xlsx": 100.0
+    },
+    "accuracy_by_layout_pct": {
+      "T1": 95.83,
+      "T2": 98.75,
+      "T3": 98.75,
+      "T4": 98.75
+    },
+    "layout_note": "T4 uses wording the rule-based extractor was not written for (generalisation test)",
+    "invoice_detection_recall_pct": 100.0,
+    "spurious_invoices": 0,
+    "fully_correct_invoices_pct": 90.24,
+    "line_items": {
+      "precision_pct": 99.38,
+      "recall_pct": 98.3,
+      "truth": 648,
+      "predicted": 641,
+      "matched": 637
+    },
+    "hallucination_rate_pct": 0.0,
+    "hallucination_note": "share of fields absent from the document for which a value was returned",
+    "extraction_methods": {
+      "llm": 100,
+      "heuristic-fallback": 1,
+      "sheet": 22
+    },
+    "llm_fallback_invoices": 1
+  },
+  "validation": {
+    "expected_issue_detection_recall_pct": 100.0,
+    "expected_issues": 30,
+    "clean_invoices_with_false_error_pct": 12.73,
+    "clean_invoices": 110
+  },
+  "performance": {
+    "total_wall_s": 1254.3,
+    "pages_processed": 109,
+    "pages_per_s": 0.09,
+    "doc_ms_mean": 14690.8,
+    "doc_ms_p50": 10823,
+    "doc_ms_p95": 22820,
+    "doc_ms_mean_by_kind": {
+      "batch_pdf": 278589,
+      "csv": 1061,
+      "digital_pdf": 11836.6,
+      "scan_jpg": 11794,
+      "scan_pdf": 11102.2,
+      "scan_png": 11804.6,
+      "scan_tiff": 10715.2,
+      "xls": 2617,
+      "xlsx": 23132
+    }
+  },
+  "api_stats": {
+    "documents": 87,
+    "by_status": {
+      "needs_review": 20,
+      "failed": 2,
+      "completed": 65
+    },
+    "invoices": 123,
+    "invoices_by_review_status": {
+      "needs_review": 28,
+      "ok": 95
+    },
+    "avg_processing_ms": 14354.7,
+    "success_rate": 0.977,
+    "failure_rate": 0.023
+  }
+}

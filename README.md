@@ -101,9 +101,18 @@ docker compose exec -e DATABASE_URL=postgresql+psycopg2://docintel:docintel@db:5
 docker compose cp api:/app/eval/results ./backend/eval/
 ```
 
-Headline results (rule-based mode, see [EVALUATION.md](docs/EVALUATION.md)): 100% of valid documents processed,
-3/3 corrupted files detected, 100% invoice detection, 89.3% field accuracy overall (98–99% on known layouts, 38% on an
-unseen layout), 0% hallucination, 90% of injected validation issues detected, and a **1,006-page PDF processed in 13.3 s**.
+Headline results ([EVALUATION.md](docs/EVALUATION.md), 88 files / 123 labelled invoices):
+
+| | Rule-based (no key) | LLM (gpt-oss-120b via Groq) |
+|---|---|---|
+| Valid documents processed / corrupted detected | 100% · 3/3 | 100% · 3/3 |
+| Overall field accuracy | 89.3% | **98.7%** |
+| Unseen layout | 38.1% | **98.75%** |
+| Scanned documents | 80–84% | **91–98%** |
+| Hallucination rate | 0% | **0%** |
+| Injected validation issues detected | 90% | **100%** |
+
+A **1,006-page PDF is processed in 13.3 s** (text layer, 4 workers).
 
 ## API overview
 

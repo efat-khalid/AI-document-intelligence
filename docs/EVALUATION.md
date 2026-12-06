@@ -37,6 +37,8 @@ the rule-based extractor are optimistic. Real-world invoices would be harder.
 
 ## 2. Results: rule-based extractor (`LLM_PROVIDER=heuristic`, no API key)
 
+Measured in the Linux sandbox described above (embeddings: hash fallback). See section 4 for the LLM comparison.
+
 ### Documents
 
 | Metric | Value |
@@ -107,11 +109,65 @@ OCR is CPU-bound and is the bottleneck: ≈2.8 s per page per core here. Page ba
 tasks, so throughput grows roughly linearly with worker cores (`docker compose up --scale worker=N`).
 Lowering `OCR_DPI` to 200 roughly halves OCR time at some accuracy cost.
 
-## 4. Results: LLM extractor
+## 4. Results: LLM extractor (`openai/gpt-oss-120b` via Groq free tier)
 
-> **Pending.** This section will be filled with measured numbers from
-> `LLM_PROVIDER=anthropic python eval/evaluate.py --reset` once an API key is configured.
-> No LLM numbers are claimed until that run exists.
+Same 88 files / 123 invoices, same scoring. Run on the Docker stack on a Windows 11 PC (Docker Desktop / WSL 2)
+with `LLM_PROVIDER=openai`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `LLM_RPM=20`, `LLM_CONCURRENCY=2`.
+Raw output: `backend/eval/results/report_openai.json`.
+
+**Clean run check:** 100 invoices were extracted by the LLM, 22 deterministically from spreadsheets, and **1** fell back
+to the rule-based extractor after repeated `429 Too Many Requests` responses (inside the 20-invoice batch PDF).
+The numbers below include that one invoice.
+
+### Rule-based vs. LLM
+
+| Metric | Rule-based | **LLM (gpt-oss-120b)** |
+|---|---|---|
+| Valid documents processed / corrupted detected | 85/85 · 3/3 | **85/85 · 3/3** |
+| Invoice detection recall (spurious) | 100% (0) | **100% (0)** |
+| **Overall field accuracy** | 89.3% | **98.7%** |
+| invoice_number | 82.1% | **97.6%** |
+| invoice_date | **98.4%** | 95.9% |
+| supplier_name | 99.2% | 99.2% |
+| customer_name (incl. correct nulls) | 84.6% | **99.2%** |
+| subtotal / tax / total | 82.9% / 83.7% / 83.7% | **98.4% / 100% / 100%** |
+| currency | 100% | 99.2% |
+| Invoices with all 8 fields correct | 80.5% | **90.2%** |
+| Line items precision / recall | 99.5% / 98.5% | 99.4% / 98.3% |
+| **Hallucination rate** | 0% | **0%** |
+| Accuracy on known layouts T1 / T2 / T3 | 98.2 / 99.4 / 98.8% | 95.8 / 98.8 / 98.8% |
+| **Accuracy on unseen layout T4** | 38.1% | **98.75%** |
+| Scans: JPG / PDF / PNG / TIFF | 79.7 / 82.8 / 79.7 / 84.4% | **98.4 / 98.4 / 90.6 / 96.9%** |
+| Injected validation issues detected | 90% (27/30) | **100% (30/30)** |
+| Clean invoices carrying ≥1 error flag | 27.3% | **12.7%** |
+| Mean time per single-invoice document | 0.03–3 s | ~11–12 s |
+| Batch PDF (20 invoices) | 0.3 s | 279 s |
+
+### Interpretation
+
+* **Generalisation is the LLM's main gain.** On the layout the rules were not written for, accuracy rose from
+  38% to 99%. On the layouts the rules were tuned for, both approaches are within a few points of each other.
+* **Scanned documents improve a lot** (≈80% → 90–98%). The model reads past OCR noise that breaks regular
+  expressions, while the evidence check still discards values it cannot ground in the OCR text.
+* **No hallucinations in either mode.** For the 10 invoices with no customer printed, the LLM correctly
+  returned null (customer_name 99.2%), and the evidence check rejected anything not found in the text.
+* **Validation benefits downstream.** Because invoice numbers are now read on every layout, all PDF↔Excel
+  cross-checks found their counterpart (100% vs 90% detection), and false error flags halved (27% → 13%).
+* **Where the LLM is weaker:** `invoice_date` (95.9% vs 98.4%) and the T1 layout. The most likely cause is
+  that T1 prints dates as `dd/mm/yyyy`: 7 of the 21 T1 invoices have a day ≤ 12, which makes them ambiguous, and an
+  `mm/dd` reading would pass the evidence check because both numbers appear in the quote. Confirm with the
+  per-field errors in `errors_openai.json`. Mitigations: a per-supplier
+  or per-locale date-format hint in the prompt, or flagging ambiguous numeric dates for review.
+* **Cost of the accuracy is latency.** About 11 s per document here, dominated by the client-side
+  `LLM_RPM=20` throttle that keeps within the free tier and by the provider's response time. With a paid tier,
+  `LLM_RPM=0` and a higher `LLM_CONCURRENCY` remove the throttle. The rule-based extractor remains the automatic
+  fallback when the provider is unavailable, so processing never fails because of the LLM.
+
+### Recommended production setting
+
+Use the LLM as the primary extractor for PDFs and images, keep deterministic parsing for structured spreadsheets,
+and keep the rule-based extractor as a fallback. This combination gives 98.7% field accuracy, 0% hallucination and
+100% detection of the injected validation issues on this dataset.
 
 ## 5. Test suite
 
